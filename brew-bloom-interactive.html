@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brew Bloom - Cold Brew Bottle</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --text: #1d2b25;
+      --muted: #5d6b64;
+      --accent: #2f7d5b;
+      --accent-text: #ffffff;
+      --border: #dcd8cc;
+      --shadow: 0 12px 30px rgba(29, 43, 37, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #12191a;
+      --surface: #1b2526;
+      --text: #eef2ef;
+      --muted: #9fb0a8;
+      --accent: #6cc9a0;
+      --accent-text: #0d1614;
+      --border: #2c3a3b;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .wrap { max-width: 1100px; margin: auto; padding: 0 20px; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+    }
+
+    .logo { font-size: 1.4rem; font-weight: bold; }
+
+    .actions { display: flex; gap: 10px; align-items: center; }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      padding: 12px 22px;
+      font-weight: bold;
+    }
+
+    .cart-button { position: relative; }
+
+    .cart-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 21px;
+      height: 21px;
+      margin-left: 5px;
+      padding: 0 5px;
+      border-radius: 50px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.75rem;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+      padding: 52px 0;
+    }
+
+    .hero > div { flex: 1 1 320px; }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero p { color: var(--muted); margin-bottom: 24px; }
+
+    .hero .art {
+      min-height: 280px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 30% 30%, var(--accent), transparent 70%),
+        var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading { margin: 30px 0 12px; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 24px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+    .card h3 { margin-bottom: 6px; }
+    .card p { color: var(--muted); }
+
+    .feature-icon { font-size: 1.7rem; margin-bottom: 8px; }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 12px 0 48px;
+    }
+
+    .price { font-size: 2rem; font-weight: bold; margin: 8px 0; }
+
+    .featured { border: 2px solid var(--accent); }
+
+    .plan-note {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .plan-button { width: 100%; margin-top: 18px; }
+
+    .about {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 4px 0 42px;
+    }
+
+    .about p { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 10;
+      text-align: center;
+      width: max-content;
+      max-width: calc(100% - 32px);
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 700px) {
+      .pricing { grid-template-columns: 1fr; }
+      nav { align-items: flex-start; }
+      .actions { flex-wrap: wrap; justify-content: flex-end; }
+      .hero { padding: 36px 0; }
+    }
+
+    @media (max-width: 430px) {
+      nav { flex-direction: column; }
+      .actions { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <span class="logo">Brew Bloom</span>
+      <div class="actions">
+        <button id="themeToggle" type="button" aria-label="Switch to dark mode">🌙 Dark</button>
+        <button class="cart-button" id="cartButton" type="button">
+          Cart <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">A better kind of morning</p>
+        <h1>Cold brew, made simple.</h1>
+        <p>
+          Meet Brew Bloom: a reusable glass bottle with a built-in filter.
+          Add your coffee grounds and water, leave it overnight, and enjoy
+          a smooth cold brew the next morning.
+        </p>
+        <button class="btn" id="exploreButton" type="button">Explore the bottles</button>
+      </div>
+      <div class="art" aria-hidden="true">☕</div>
+    </header>
+
+    <main>
+      <h2 class="section-heading">Made for your everyday routine</h2>
+      <section class="features" aria-label="Product features">
+        <article class="card">
+          <div class="feature-icon">☕</div>
+          <h3>Built-in filter</h3>
+          <p>Fine steel mesh keeps coffee grounds out of your drink.</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon">💧</div>
+          <h3>Leak-proof lid</h3>
+          <p>A snug silicone seal helps keep your bag spill-free.</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon">✨</div>
+          <h3>Easy to clean</h3>
+          <p>The parts come apart, so cleaning after each brew is simple.</p>
+        </article>
+        <article class="card">
+          <div class="feature-icon">🌿</div>
+          <h3>1 litre glass</h3>
+          <p>Make up to four servings in one batch.</p>
+        </article>
+      </section>
+
+      <h2 class="section-heading" id="pricing">Choose your bottle</h2>
+      <section class="pricing" aria-label="Pricing plans">
+        <article class="card">
+          <h3>Single</h3>
+          <div class="price">$24</div>
+          <p>One Brew Bloom bottle.</p>
+          <button class="btn plan-button" data-plan="Single" data-price="24" type="button">Add to cart</button>
+        </article>
+
+        <article class="card featured">
+          <span class="plan-note">A popular pick</span>
+          <h3>Pair</h3>
+          <div class="price">$42</div>
+          <p>Two bottles with free shipping.</p>
+          <button class="btn plan-button" data-plan="Pair" data-price="42" type="button">Add to cart</button>
+        </article>
+
+        <article class="card">
+          <h3>Office</h3>
+          <div class="price">$99</div>
+          <p>Five bottles and a coffee grounds sample pack.</p>
+          <button class="btn plan-button" data-plan="Office" data-price="99" type="button">Add to cart</button>
+        </article>
+      </section>
+
+      <section class="about">
+        <h2 class="section-heading">A little less effort. A lot more coffee.</h2>
+        <p>
+          Brew Bloom is designed to make cold brew part of your regular routine.
+          Prepare it the night before, keep it chilled, and pour a glass whenever
+          you need a refreshing break.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Brew Bloom. Made for coffee lovers.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const cartCount = document.getElementById("cartCount");
+    const toast = document.getElementById("toast");
+
+    let cartItems = 0;
+    let toastTimer;
+
+    // Apply the saved theme, or use the device preference on the first visit.
+    function setTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      themeToggle.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+
+      try {
+        localStorage.setItem("brewBloomTheme", theme);
+      } catch (error) {
+        // The page still works if browser storage is unavailable.
+      }
+    }
+
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem("brewBloomTheme");
+    } catch (error) {
+      // Use the device setting if local storage is unavailable.
+    }
+
+    const devicePrefersDark =
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    setTheme(savedTheme || (devicePrefersDark ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", function () {
+      const currentTheme = root.getAttribute("data-theme");
+      setTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+
+    // Show a small message after an action.
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+
+    // Move the visitor to the available bottle options.
+    document.getElementById("exploreButton").addEventListener("click", function () {
+      document.getElementById("pricing").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Update the cart count when a plan is selected.
+    document.querySelectorAll(".plan-button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const plan = button.dataset.plan;
+        const price = button.dataset.price;
+
+        cartItems += 1;
+        cartCount.textContent = cartItems;
+
+        showToast(plan + " bottle set added to your cart ($" + price + ").");
+      });
+    });
+
+    // This is a front-end demo cart; it does not process a real payment.
+    document.getElementById("cartButton").addEventListener("click", function () {
+      if (cartItems === 0) {
+        showToast("Your cart is empty. Choose a bottle to get started.");
+      } else {
+        showToast("You have " + cartItems + " item(s) in your cart.");
+      }
+    });
+  </script>
+</body>
+</html>
